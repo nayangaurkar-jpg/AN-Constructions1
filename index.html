@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AN Constructions — Nagpur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --yellow:#F5C800;
+      --yellow-dark:#D4A800;
+      --yellow-light:#FFE066;
+      --black:#0C0C0C;
+      --dark:#141414;
+      --panel:#1A1A1A;
+      --card:#212121;
+      --offwhite:#F4F1E8;
+      --grey:#888;
+      --lightgrey:#B0B0B0;
+      --white:#FFFFFF;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito Sans',sans-serif;background:var(--dark);color:var(--offwhite);overflow-x:hidden;cursor:none;}
+    #cur{width:10px;height:10px;background:var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+    #cur2{width:32px;height:32px;border:2px solid var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s,top .1s,width .2s,height .2s;opacity:.5;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:72px;background:rgba(12,12,12,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,200,0,0.12);}
+    .nav-logo{display:flex;align-items:center;gap:13px;text-decoration:none;}
+    .nav-logo-mark{width:42px;height:42px;}
+    .nav-logo-text{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;letter-spacing:3px;color:var(--white);text-transform:uppercase;}
+    .nav-logo-text span{color:var(--yellow);}
+    .nav-links{display:flex;gap:32px;list-style:none;}
+    .nav-links a{font-family:'Nunito Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lightgrey);text-decoration:none;transition:color .3s;}
+    .nav-links a:hover{color:var(--yellow);}
+    .nav-btn{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;background:var(--yellow);color:var(--black);padding:10px 24px;border:none;cursor:none;transition:background .3s;}
+    .nav-btn:hover{background:var(--yellow-light);}
+
+    /* HERO */
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding:80px 56px 180px;}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(120deg,#0C0C0C 0%,#181200 55%,#0C0C0C 100%);}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,200,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,200,0,.05) 1px,transparent 1px);background-size:72px 72px;animation:gPan 25s linear infinite;}
+    @keyframes gPan{to{background-position:72px 72px;}}
+    .hero-stripe{position:absolute;top:0;right:0;width:44%;height:100%;background:linear-gradient(170deg,rgba(245,200,0,.05) 0%,rgba(245,200,0,.01) 100%);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);}
+    .hero-watermark{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(160px,22vw,380px);color:transparent;-webkit-text-stroke:1px rgba(245,200,0,.06);line-height:1;pointer-events:none;user-select:none;}
+    .hero-content{position:relative;z-index:2;max-width:660px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(245,200,0,.1);border:1px solid rgba(245,200,0,.25);padding:8px 18px;margin-bottom:28px;opacity:0;animation:fU .8s .2s forwards;}
+    .hbdot{width:7px;height:7px;background:var(--yellow);border-radius:50%;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+    .hero-badge span{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);}
+    h1.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(56px,9vw,120px);font-weight:700;line-height:.92;text-transform:uppercase;color:var(--white);opacity:0;animation:fU .9s .4s forwards;}
+    h1.hero-title em{font-style:normal;color:var(--yellow);}
+    h1.hero-title .thin{font-weight:400;color:rgba(255,255,255,.5);}
+    .hero-sub{font-size:15px;line-height:1.78;color:var(--lightgrey);font-weight:300;max-width:520px;margin-top:24px;opacity:0;animation:fU .9s .6s forwards;}
+    .hero-actions{display:flex;gap:14px;align-items:center;margin-top:38px;flex-wrap:wrap;opacity:0;animation:fU .9s .8s forwards;}
+    .btn-y{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;background:var(--yellow);color:var(--black);padding:15px 38px;border:none;text-decoration:none;display:inline-block;cursor:none;transition:background .3s,transform .2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+    .btn-y:hover{background:var(--yellow-light);transform:translateY(-2px);}
+    .btn-w{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;background:transparent;color:var(--white);padding:13px 34px;border:1px solid rgba(255,255,255,.22);text-decoration:none;display:inline-block;cursor:none;transition:border-color .3s,color .3s;}
+    .btn-w:hover{border-color:var(--yellow);color:var(--yellow);}
+    .hero-stats{position:absolute;bottom:0;left:0;right:0;display:flex;background:rgba(20,18,0,.7);backdrop-filter:blur(10px);border-top:1px solid rgba(245,200,0,.15);padding:28px 56px;opacity:0;animation:fU .9s 1s forwards;}
+    .hstat{flex:1;border-right:1px solid rgba(245,200,0,.1);padding-right:32px;margin-right:32px;}
+    .hstat:last-child{border:none;margin:0;padding:0;}
+    .hstat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--yellow);line-height:1;}
+    .hstat-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--grey);margin-top:3px;}
+    @keyframes fU{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+    /* MARQUEE */
+    .mq{background:var(--yellow);padding:12px 0;overflow:hidden;}
+    .mq-track{display:flex;animation:mq 30s linear infinite;white-space:nowrap;}
+    .mq-item{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--black);padding:0 40px;}
+    @keyframes mq{to{transform:translateX(-50%);}}
+
+    /* SECTIONS */
+    section{padding:100px 56px;}
+    .sec-lbl{font-size:10px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--yellow);margin-bottom:12px;}
+    .sec-ttl{font-family:'Oswald',sans-serif;font-size:clamp(40px,5.5vw,72px);font-weight:700;text-transform:uppercase;line-height:.95;color:var(--white);}
+    .sec-ttl em{font-style:normal;color:var(--yellow);}
+
+    /* CLIENTS */
+    .clients{background:var(--black);padding:80px 56px;}
+    .clients-top{text-align:center;margin-bottom:52px;}
+    .clients-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;}
+    .c-card{background:var(--panel);padding:30px 18px;text-align:center;transition:background .3s;cursor:none;position:relative;overflow:hidden;}
+    .c-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--yellow);transition:width .4s;}
+    .c-card:hover::after{width:100%;}
+    .c-card:hover{background:var(--card);}
+    .c-ico{font-size:26px;display:block;margin-bottom:10px;}
+    .c-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--offwhite);line-height:1.3;}
+    .c-type{font-size:10px;color:var(--grey);margin-top:5px;letter-spacing:1px;text-transform:uppercase;line-height:1.4;}
+
+    /* SERVICES */
+    .svc-sec{background:var(--dark);}
+    .svc-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+    .svc{background:var(--panel);padding:40px 32px;position:relative;overflow:hidden;transition:background .35s;cursor:none;}
+    .svc::before{content:'';position:absolute;left:0;top:0;width:3px;height:0;background:var(--yellow);transition:height .4s;}
+    .svc:hover::before{height:100%;}
+    .svc:hover{background:var(--card);}
+    .svc-n{font-family:'Bebas Neue',sans-serif;font-size:60px;color:rgba(245,200,0,.07);line-height:1;margin-bottom:18px;}
+    .svc:hover .svc-n{color:rgba(245,200,0,.15);}
+    .svc-ico{font-size:32px;margin-bottom:16px;display:block;}
+    .svc-name{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600;text-transform:uppercase;color:var(--white);margin-bottom:12px;}
+    .svc-desc{font-size:13px;line-height:1.75;color:var(--grey);font-weight:300;}
+    .svc-more{margin-top:24px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s;}
+    .svc:hover .svc-more{opacity:1;transform:translateX(0);}
+
+    /* ABOUT */
+    .about{background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+    .avis{position:relative;height:520px;}
+    .avis-main{position:absolute;top:0;left:0;width:76%;height:76%;background:linear-gradient(135deg,#181200,#241c00);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .avis-main::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(245,200,0,.022) 10px,rgba(245,200,0,.022) 11px);}
+    .avis-ico{font-size:90px;opacity:.1;z-index:1;}
+    .avis-acc{position:absolute;bottom:0;right:0;width:50%;height:46%;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .avis-num{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--black);line-height:1;}
+    .avis-lbl{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,0,0,.55);}
+    .avis-badge{position:absolute;top:16px;right:16px;background:var(--dark);border:1px solid rgba(245,200,0,.3);padding:12px 16px;text-align:center;}
+    .avis-bn{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--yellow);line-height:1;}
+    .avis-bl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);}
+    .about-txt{font-size:14px;line-height:1.8;color:var(--lightgrey);font-weight:300;margin-bottom:14px;}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+    .pill{background:rgba(245,200,0,.08);border:1px solid rgba(245,200,0,.18);padding:7px 16px;font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--yellow);}
+
+    /* TEAM */
+    .team{background:var(--dark);}
+    .team-head{margin-bottom:52px;}
+    .team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;}
+    .t-card{background:var(--panel);padding:32px 20px 24px;text-align:center;position:relative;overflow:hidden;transition:background .3s;cursor:none;}
+    .t-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--yellow);transition:width .4s;}
+    .t-card:hover::after{width:100%;}
+    .t-card:hover{background:var(--card);}
+    .t-av{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--yellow),var(--yellow-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--black);}
+    .t-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;text-transform:uppercase;color:var(--white);margin-bottom:5px;}
+    .t-role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:12px;}
+    .t-ph{font-size:13px;color:var(--grey);}
+    .t-ph a{color:var(--lightgrey);text-decoration:none;transition:color .3s;}
+    .t-ph a:hover{color:var(--yellow);}
+
+    /* PROJECTS */
+    .proj-sec{background:var(--black);}
+    .proj-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;}
+    .proj-grid{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:3px;min-height:520px;}
+    .proj{background:var(--panel);position:relative;overflow:hidden;cursor:none;}
+    .proj.big{grid-row:span 2;}
+    .proj-bg{position:absolute;inset:0;transition:transform .5s;}
+    .proj:hover .proj-bg{transform:scale(1.04);}
+    .proj:nth-child(1) .proj-bg{background:linear-gradient(135deg,#1a1400,#2a2000,#0c0c0c);}
+    .proj:nth-child(2) .proj-bg{background:linear-gradient(135deg,#001428,#00203e);}
+    .proj:nth-child(3) .proj-bg{background:linear-gradient(135deg,#140018,#1e0028);}
+    .proj-inner{position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(12,12,12,.92) 0%,transparent 55%);}
+    .proj-wm{position:absolute;top:8px;right:14px;font-family:'Bebas Neue',sans-serif;font-size:84px;color:rgba(255,255,255,.03);line-height:1;}
+    .proj-tag{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);margin-bottom:6px;}
+    .proj-ttl{font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;color:var(--white);line-height:1.1;margin-bottom:8px;}
+    .proj.big .proj-ttl{font-size:38px;}
+    .proj-meta{font-size:12px;color:var(--grey);font-weight:300;}
+
+    /* WHY US */
+    .why{background:var(--yellow);padding:80px 56px;}
+    .why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+    .why-left .sec-lbl{color:rgba(0,0,0,.45);}
+    .why-left .sec-ttl{color:var(--black);}
+    .why-left p{font-size:15px;line-height:1.75;color:rgba(0,0,0,.6);margin-top:18px;}
+    .why-right{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+    .wc{background:rgba(0,0,0,.07);padding:26px 22px;}
+    .wc-ico{font-size:26px;margin-bottom:10px;display:block;}
+    .wc-ttl{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;text-transform:uppercase;color:var(--black);margin-bottom:5px;}
+    .wc-txt{font-size:12px;color:rgba(0,0,0,.55);line-height:1.6;}
+
+    /* AREA */
+    .area{background:var(--dark);}
+    .area-head{margin-bottom:48px;}
+    .area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+    .a-card{background:var(--panel);padding:26px 22px;border-left:3px solid var(--yellow);}
+    .a-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;text-transform:uppercase;color:var(--white);margin-bottom:6px;}
+    .a-places{font-size:12px;color:var(--grey);font-weight:300;line-height:1.7;}
+
+    /* CTA */
+    .cta{background:var(--panel);padding:80px 56px;text-align:center;position:relative;overflow:hidden;}
+    .cta::before{content:'AN';font-family:'Bebas Neue',sans-serif;font-size:420px;color:rgba(245,200,0,.03);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1;}
+    .cta .sec-ttl{font-size:clamp(44px,6vw,84px);margin-bottom:18px;}
+    .cta p{font-size:16px;color:var(--grey);font-weight:300;max-width:460px;margin:0 auto 40px;line-height:1.7;}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+    /* CONTACT */
+    .contact{background:var(--black);}
+    .contact-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;}
+    .cinfo{margin-top:40px;display:flex;flex-direction:column;gap:24px;}
+    .ci{display:flex;gap:16px;align-items:flex-start;}
+    .ci-ico{width:44px;height:44px;background:rgba(245,200,0,.09);border:1px solid rgba(245,200,0,.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+    .ci-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);margin-bottom:4px;}
+    .ci-val{font-size:14px;color:var(--offwhite);font-weight:300;line-height:1.6;}
+    .ci-val a{color:var(--offwhite);text-decoration:none;transition:color .3s;}
+    .ci-val a:hover{color:var(--yellow);}
+    .tc{margin-top:36px;}
+    .tc-ttl{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(245,200,0,.14);}
+    .tc-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+    .tc-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:500;text-transform:uppercase;color:var(--white);}
+    .tc-role{font-size:10px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+    .tc-num a{font-size:13px;color:var(--yellow);font-weight:600;text-decoration:none;}
+    .cf{display:flex;flex-direction:column;gap:14px;}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .fg{display:flex;flex-direction:column;gap:6px;}
+    .flbl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--grey);}
+    .fi,.ft{background:var(--panel);border:1px solid rgba(255,255,255,.07);color:var(--offwhite);padding:13px 16px;font-family:'Nunito Sans',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color .3s;width:100%;}
+    .fi:focus,.ft:focus{border-color:var(--yellow);}
+    .ft{height:120px;resize:none;}
+    select.fi{cursor:none;}
+    .fsend{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:3px;text-transform:uppercase;background:var(--yellow);color:var(--black);border:none;padding:17px;width:100%;cursor:none;transition:background .3s,transform .2s;margin-top:4px;}
+    .fsend:hover{background:var(--yellow-light);transform:translateY(-2px);}
+
+    /* FOOTER */
+    footer{background:var(--black);border-top:1px solid rgba(245,200,0,.1);padding:48px 56px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;}
+    .ft-logo-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+    .ft-logo-mark{width:38px;height:38px;}
+    .ft-logo-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;letter-spacing:3px;color:var(--white);}
+    .ft-logo-name span{color:var(--yellow);}
+    .ft-tg{font-size:12px;color:var(--grey);line-height:1.6;font-weight:300;}
+    .ft-h{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);margin-bottom:16px;}
+    .ft-ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+    .ft-ul a{font-size:12px;color:var(--grey);text-decoration:none;transition:color .3s;}
+    .ft-ul a:hover{color:var(--yellow);}
+    .ft-copy{border-top:1px solid rgba(255,255,255,.05);padding-top:24px;margin-top:32px;grid-column:span 3;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+    .ft-copy p{font-size:11px;color:var(--grey);}
+    .ft-clients-strip{font-size:10px;color:rgba(245,200,0,.4);letter-spacing:.5px;}
+
+    /* REVEAL */
+    .rev{opacity:1;transform:none;transition:opacity .75s ease,transform .75s ease;}
+
+    @media(max-width:960px){
+      nav{padding:0 18px;}
+      .nav-links{display:none;}
+      section,footer{padding:64px 20px;}
+      .hero{padding:80px 20px 180px;}
+      .hero-stats{padding:20px;}
+      .clients{padding:64px 20px;}
+      .clients-grid{grid-template-columns:repeat(2,1fr);}
+      .svc-grid,.team-grid,.area-grid{grid-template-columns:1fr;}
+      .about{grid-template-columns:1fr;padding:64px 20px;gap:40px;}
+      .proj-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+      .proj.big{grid-row:span 1;}
+      .why-wrap{grid-template-columns:1fr;gap:36px;}
+      .why-right{grid-template-columns:1fr;}
+      .why{padding:64px 20px;}
+      .contact-wrap{grid-template-columns:1fr;gap:40px;}
+      footer{grid-template-columns:1fr;}
+      .ft-copy{grid-column:1;flex-direction:column;text-align:center;}
+      .frow{grid-template-columns:1fr;}
+      .cta{padding:64px 20px;}
+      .cta-btns{flex-direction:column;align-items:center;}
+      .hero-stats{flex-wrap:wrap;}
+      .hstat{flex:1 1 40%;border:none;margin:0;padding:12px 0;}
+    }
+  </style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <svg class="nav-logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="url(#sg1)" stroke-width="4"/>
+      <defs>
+        <linearGradient id="sg1" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#aaa"/><stop offset="100%" stop-color="#444"/>
+        </linearGradient>
+      </defs>
+      <text x="50" y="27" text-anchor="middle" font-family="Oswald,sans-serif" font-size="17" font-weight="600" fill="#777">M</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Oswald,sans-serif" font-size="38" font-weight="700" fill="white" letter-spacing="-1">AN</text>
+      <text x="50" y="84" text-anchor="middle" font-family="Oswald,sans-serif" font-size="15" font-weight="600" fill="#777">P</text>
+    </svg>
+    <div class="nav-logo-text"><span>AN</span> CONSTRUCTIONS</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-watermark">AN</div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hbdot"></span><span>Besa, Nagpur · Serving Maharashtra</span></div>
+    <h1 class="hero-title">BUILDING<br><em>NAGPUR'S</em><br><span class="thin">FUTURE</span></h1>
+    <p class="hero-sub">AN Constructions is a trusted government civil contractor and private construction firm based in Nagpur — delivering roads, drains, bridges, private layouts, and residences across Nagpur and surrounding districts.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-y">Our Services</a>
+      <a href="#contact" class="btn-w">Request a Quote</a>
+      <a href="https://wa.me/+918087052999" class="btn-w" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num" data-target="50" data-suffix="+">50+</div><div class="hstat-lbl">Projects Completed</div></div>
+    <div class="hstat"><div class="hstat-num" data-target="8" data-suffix="+">8+</div><div class="hstat-lbl">Years Experience</div></div>
+    <div class="hstat"><div class="hstat-num" data-target="10" data-suffix="+">10+</div><div class="hstat-lbl">Govt. Clients</div></div>
+    <div class="hstat"><div class="hstat-num" data-target="80" data-suffix="km">80km</div><div class="hstat-lbl">Service Radius</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <span class="mq-item">Road Construction ◆</span>
+    <span class="mq-item">Bridge & Culvert Works ◆</span>
+    <span class="mq-item">Drain & Nalla Works ◆</span>
+    <span class="mq-item">Private Layout Development ◆</span>
+    <span class="mq-item">Residential Construction ◆</span>
+    <span class="mq-item">PWD · NIT · NMRDA · PMJSY ◆</span>
+    <span class="mq-item">Government Contracts · Nagpur ◆</span>
+    <span class="mq-item">Road Construction ◆</span>
+    <span class="mq-item">Bridge & Culvert Works ◆</span>
+    <span class="mq-item">Drain & Nalla Works ◆</span>
+    <span class="mq-item">Private Layout Development ◆</span>
+    <span class="mq-item">Residential Construction ◆</span>
+    <span class="mq-item">PWD · NIT · NMRDA · PMJSY ◆</span>
+    <span class="mq-item">Government Contracts · Nagpur ◆</span>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<div class="clients" id="clients">
+  <div class="clients-top rev">
+    <div class="sec-lbl">Our Government Clients</div>
+    <h2 class="sec-ttl" style="font-size:clamp(34px,4vw,54px);">TRUSTED BY <em>GOVT. OF MAHARASHTRA</em></h2>
+    <p style="font-size:14px;color:var(--grey);margin-top:10px;font-weight:300;">AN Constructions is an empanelled contractor with these government bodies</p>
+  </div>
+  <div class="clients-grid rev">
+    <div class="c-card"><span class="c-ico">🏛️</span><div class="c-name">PWD</div><div class="c-type">Public Works Department</div></div>
+    <div class="c-card"><span class="c-ico">🎓</span><div class="c-name">NIT Nagpur</div><div class="c-type">National Inst. of Technology</div></div>
+    <div class="c-card"><span class="c-ico">🗺️</span><div class="c-name">NMRDA</div><div class="c-type">Nagpur Metro Region Dev. Auth.</div></div>
+    <div class="c-card"><span class="c-ico">🌾</span><div class="c-name">PMJSY</div><div class="c-type">PM Gram Sadak Yojana</div></div>
+    <div class="c-card"><span class="c-ico">💧</span><div class="c-name">Water Resources</div><div class="c-type">Water Resource Dept., Nagpur</div></div>
+    <div class="c-card"><span class="c-ico">🏙️</span><div class="c-name">NP Butibori</div><div class="c-type">Nagarparishad Butibori</div></div>
+    <div class="c-card"><span class="c-ico">🏙️</span><div class="c-name">NP Bahadura</div><div class="c-type">Nagarparishad Bahadura</div></div>
+    <div class="c-card"><span class="c-ico">🏙️</span><div class="c-name">NP Bidgaon</div><div class="c-type">Nagarparishad Bidgaon</div></div>
+    <div class="c-card"><span class="c-ico">🏙️</span><div class="c-name">NP Hingna</div><div class="c-type">Nagarparishad Hingna</div></div>
+    <div class="c-card"><span class="c-ico">🌿</span><div class="c-name">GP Bhagebori</div><div class="c-type">Gram Panchayat Bhagebori</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="svc-sec" id="services">
+  <div class="svc-head rev">
+    <div><div class="sec-lbl">What We Build</div><h2 class="sec-ttl">OUR<br><em>SERVICES</em></h2></div>
+    <a href="#contact" class="btn-w">Enquire Now →</a>
+  </div>
+  <div class="svc-grid">
+    <div class="svc rev"><div class="svc-n">01</div><span class="svc-ico">🛣️</span><div class="svc-name">Road Construction</div><p class="svc-desc">Government-grade CC and BT road construction for PWD, PMJSY, and Nagarparishads — rural roads, internal colony roads, road widening, and nala crossing works across Nagpur district.</p><div class="svc-more">Enquire →</div></div>
+    <div class="svc rev"><div class="svc-n">02</div><span class="svc-ico">🌊</span><div class="svc-name">Drain & Nalla Works</div><p class="svc-desc">Construction of open drains, covered RCC drains, stormwater nallas, and canal lining works for municipalities and Water Resources Department, Nagpur.</p><div class="svc-more">Enquire →</div></div>
+    <div class="svc rev"><div class="svc-n">03</div><span class="svc-ico">🌉</span><div class="svc-name">Bridge & Culvert Works</div><p class="svc-desc">RCC bridges, box culverts, pipe culverts, and minor bridges to PWD and IRC standards — for river crossings, canal crossings, and village connectivity.</p><div class="svc-more">Enquire →</div></div>
+    <div class="svc rev"><div class="svc-n">04</div><span class="svc-ico">🗺️</span><div class="svc-name">Private Layout Development</div><p class="svc-desc">Full turnkey NA layout development — plot levelling, CC/BT internal roads, compound walls, drainage, water supply, and street lighting for residential & commercial layouts.</p><div class="svc-more">Enquire →</div></div>
+    <div class="svc rev"><div class="svc-n">05</div><span class="svc-ico">🏠</span><div class="svc-name">Residential Construction</div><p class="svc-desc">Custom bungalows, row houses, and independent homes in Nagpur — designed and built to your exact specifications, budget, and completion timeline.</p><div class="svc-more">Enquire →</div></div>
+    <div class="svc rev"><div class="svc-n">06</div><span class="svc-ico">🏛️</span><div class="svc-name">Govt. Civil Works</div><p class="svc-desc">Execution of NMRDA, NIT, ZP, and NMC tenders — earthworks, retaining walls, compound fencing, public building construction, and allied civil infrastructure works.</p><div class="svc-more">Enquire →</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="avis rev">
+    <div class="avis-main"><div class="avis-ico">🏗️</div></div>
+    <div class="avis-acc"><div class="avis-num">50+</div><div class="avis-lbl">Projects Done</div></div>
+    <div class="avis-badge"><div class="avis-bn">8+</div><div class="avis-bl">Yrs Active</div></div>
+  </div>
+  <div class="rev">
+    <div class="sec-lbl">About AN Constructions</div>
+    <h2 class="sec-ttl" style="margin-bottom:24px;">NAGPUR'S<br><em>TRUSTED</em><br>CONTRACTOR</h2>
+    <p class="about-txt">AN Constructions is a professionally run civil contracting firm headquartered in Besa, Nagpur, Maharashtra. With 8+ years of hands-on experience, we have delivered 50+ projects spanning government infrastructure, private layout development, and residential construction.</p>
+    <p class="about-txt">Registered with multiple government bodies including PWD, NMRDA, NIT, and PMJSY, we operate across Nagpur and surrounding districts — Wardha, Butibori, Hingna, Kamptee, Bhandara, and beyond — within an 80 km service radius.</p>
+    <div class="pills">
+      <span class="pill">✓ Govt. Registered</span>
+      <span class="pill">✓ PWD Empanelled</span>
+      <span class="pill">✓ NMRDA Approved</span>
+      <span class="pill">✓ NIT Empanelled</span>
+      <span class="pill">✓ On-Time Delivery</span>
+      <span class="pill">✓ 80km Coverage</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-wrap">
+    <div class="why-left rev">
+      <div class="sec-lbl">Why Choose Us</div>
+      <h2 class="sec-ttl">WE DELIVER<br>WHAT WE<br>PROMISE</h2>
+      <p>From executing government tenders to private layout development — AN Constructions brings technical expertise, experienced site teams, and a track record that keeps our clients coming back project after project.</p>
+    </div>
+    <div class="why-right rev">
+      <div class="wc"><span class="wc-ico">📋</span><div class="wc-ttl">Govt. Compliant</div><div class="wc-txt">All works executed per PWD specs, IS codes, and IRC standards — no shortcuts.</div></div>
+      <div class="wc"><span class="wc-ico">⏱️</span><div class="wc-ttl">On-Time Delivery</div><div class="wc-txt">Consistent record of completing projects within stipulated tender timeframes.</div></div>
+      <div class="wc"><span class="wc-ico">👷</span><div class="wc-ttl">Skilled Team</div><div class="wc-txt">Experienced supervisors, civil engineers, and skilled site workforce.</div></div>
+      <div class="wc"><span class="wc-ico">📍</span><div class="wc-ttl">Local Expertise</div><div class="wc-txt">Born in Nagpur — deep knowledge of local terrain, soil, and district regulations.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proj-sec" id="projects">
+  <div class="proj-head rev">
+    <div><div class="sec-lbl">Portfolio</div><h2 class="sec-ttl">FEATURED<br><em>PROJECTS</em></h2></div>
+    <a href="#contact" class="btn-w">Enquire About Projects →</a>
+  </div>
+  <div class="proj-grid rev">
+    <div class="proj big">
+      <div class="proj-bg"></div>
+      <div class="proj-wm">01</div>
+      <div class="proj-inner">
+        <div class="proj-tag">PWD · Road Works · Nagpur</div>
+        <div class="proj-ttl">BUTIBORI MIDC ROAD PACKAGE</div>
+        <div class="proj-meta">PWD Contract · CC Road Widening · Butibori, Nagpur District · Completed on Schedule</div>
+      </div>
+    </div>
+    <div class="proj">
+      <div class="proj-bg"></div>
+      <div class="proj-wm">02</div>
+      <div class="proj-inner">
+        <div class="proj-tag">NMRDA · Private Layout · Nagpur</div>
+        <div class="proj-ttl">BESA RESIDENTIAL LAYOUT</div>
+        <div class="proj-meta">NA Layout Development · Internal Roads + Drainage · Besa, Nagpur</div>
+      </div>
+    </div>
+    <div class="proj">
+      <div class="proj-bg"></div>
+      <div class="proj-wm">03</div>
+      <div class="proj-inner">
+        <div class="proj-tag">Water Resources · Drain Works</div>
+        <div class="proj-ttl">HINGNA STORMWATER DRAIN</div>
+        <div class="proj-meta">RCC Box Drain Construction · NP Hingna Contract · Hingna, Nagpur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-head rev">
+    <div class="sec-lbl">Our Leadership</div>
+    <h2 class="sec-ttl">MEET THE <em>TEAM</em></h2>
+  </div>
+  <div class="team-grid rev">
+    <div class="t-card">
+      <div class="t-av">AB</div>
+      <div class="t-name">Akash Bisen</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">NG</div>
+      <div class="t-name">Nayan Gaurkar</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">MG</div>
+      <div class="t-name">Mahesh Galande</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">PB</div>
+      <div class="t-name">Prashant Bisen</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">MS</div>
+      <div class="t-name">Manish Shelke</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="area">
+  <div class="area-head rev">
+    <div class="sec-lbl">Where We Work</div>
+    <h2 class="sec-ttl">SERVICE AREA —<br><em>80 KM FROM NAGPUR</em></h2>
+  </div>
+  <div class="area-grid rev">
+    <div class="a-card"><div class="a-name">Nagpur City</div><div class="a-places">Besa, Butibori MIDC, Hingna, Kamptee, Kanhan, NMC Limits</div></div>
+    <div class="a-card"><div class="a-name">Wardha District</div><div class="a-places">Wardha, Sewagram, Arvi, Pulgaon, Hinganghat, Deoli</div></div>
+    <div class="a-card"><div class="a-name">Bhandara / Gondia</div><div class="a-places">Tumsar, Sakoli, Pauni, Mohadi, Lakhandur</div></div>
+    <div class="a-card"><div class="a-name">Amravati Belt</div><div class="a-places">Morshi, Warud, Dhamangaon (within 80 km)</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="sec-lbl rev">Start a Project</div>
+  <h2 class="sec-ttl rev">READY TO<br>BUILD <em>TOGETHER?</em></h2>
+  <p class="rev">Government tender or private project — our team responds within 24 hours.</p>
+  <div class="cta-btns rev">
+    <a href="#contact" class="btn-y">Send an Enquiry</a>
+    <a href="https://wa.me/+918087052999" target="_blank" class="btn-w">💬 WhatsApp CEO</a>
+    <a href="tel:+918087052999" class="btn-w">📞 Call Now</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="rev">
+      <div class="sec-lbl">Get In Touch</div>
+      <h2 class="sec-ttl">CONTACT<br><em>US</em></h2>
+      <div class="cinfo">
+        <div class="ci"><div class="ci-ico">📍</div><div><div class="ci-lbl">Office Address</div><div class="ci-val">Besa, Nagpur — 440037<br>Maharashtra, India</div></div></div>
+        <div class="ci"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone — Akash Bisen</div><div class="ci-val"><a href="https://wa.me/+918087052999">+91 80870 52999</a> (WhatsApp Available)</div></div></div>
+        <div class="ci"><div class="ci-ico">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:nayangaurkar@gmail.com">nayangaurkar@gmail.com</a></div></div></div>
+        <div class="ci"><div class="ci-ico">🕐</div><div><div class="ci-lbl">Working Hours</div><div class="ci-val">Monday – Saturday: 9:00 AM – 6:00 PM</div></div></div>
+      </div>
+    </div>
+    <div class="cf rev">
+      <div class="frow">
+        <div class="fg"><label class="flbl">Your Name</label><input class="fi" type="text" placeholder="Full Name"/></div>
+        <div class="fg"><label class="flbl">Phone No.</label><input class="fi" type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+      </div>
+      <div class="fg"><label class="flbl">Email Address</label><input class="fi" type="email" placeholder="your@email.com"/></div>
+      <div class="fg">
+        <label class="flbl">Project Type</label>
+        <select class="fi">
+          <option value="" disabled selected>Select project type</option>
+          <option>Road Construction (Govt. Tender)</option>
+          <option>Drain / Nalla Works</option>
+          <option>Bridge / Culvert Construction</option>
+          <option>Private Layout Development</option>
+          <option>Residential Construction</option>
+          <option>Other Government Civil Works</option>
+        </select>
+      </div>
+      <div class="fg"><label class="flbl">Location / Area</label><input class="fi" type="text" placeholder="e.g. Butibori, Wardha Road, Hingna..."/></div>
+      <div class="fg"><label class="flbl">Project Details</label><textarea class="ft" placeholder="Describe your project — scope, area, estimated value, timeline..."></textarea></div>
+      <button class="fsend">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-logo-wrap">
+      <svg class="ft-logo-mark" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="46" stroke="#555" stroke-width="3.5"/>
+        <text x="50" y="27" text-anchor="middle" font-family="Oswald,sans-serif" font-size="17" font-weight="600" fill="#666">M</text>
+        <text x="50" y="63" text-anchor="middle" font-family="Oswald,sans-serif" font-size="38" font-weight="700" fill="white">AN</text>
+        <text x="50" y="84" text-anchor="middle" font-family="Oswald,sans-serif" font-size="15" font-weight="600" fill="#666">P</text>
+      </svg>
+      <div class="ft-logo-name"><span>AN</span> CONSTRUCTIONS</div>
+    </div>
+    <p class="ft-tg">Besa, Nagpur — 440037, Maharashtra<br>Building infrastructure that serves communities<br>across Nagpur and beyond.</p>
+  </div>
+  <div>
+    <div class="ft-h">Quick Links</div>
+    <ul class="ft-ul">
+      <li><a href="#services">Our Services</a></li>
+      <li><a href="#clients">Govt. Clients</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="ft-h">Contact Us</div>
+    <ul class="ft-ul">
+      <li><a href="https://wa.me/+918087052999">Akash: +91 80870 52999</a></li>
+      <li><a href="mailto:nayangaurkar@gmail.com">nayangaurkar@gmail.com</a></li>
+    </ul>
+  </div>
+  <div class="ft-copy">
+    <p>© 2026 AN Constructions, Besa, Nagpur. All Rights Reserved.</p>
+    <p class="ft-clients-strip">PWD · NIT Nagpur · NMRDA · PMJSY · Water Resources · NP Butibori · NP Bahadura · NP Bidgaon · NP Hingna · GP Bhagebori</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const c=document.getElementById('cur'),c2=document.getElementById('cur2');
+  document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c2.style.left=e.clientX+'px';c2.style.top=e.clientY+'px';});
+  document.querySelectorAll('a,button,.svc,.c-card,.proj,.t-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{c.style.width='18px';c.style.height='18px';c2.style.width='44px';c2.style.height='44px';});
+    el.addEventListener('mouseleave',()=>{c.style.width='10px';c.style.height='10px';c2.style.width='32px';c2.style.height='32px';});
+  });
+
+  // Scroll reveal
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),60);});
+  },{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rev').forEach((el,i)=>{el.style.transitionDelay=(i%5)*.1+'s';obs.observe(el);});
+  // Fallback: reveal all after 1.5s in case observer doesn't fire
+  setTimeout(()=>{document.querySelectorAll('.rev').forEach(el=>el.classList.add('in'));},1500);
+
+  // Nav scroll border
+  window.addEventListener('scroll',()=>{document.querySelector('nav').style.borderBottomColor=scrollY>50?'rgba(245,200,0,.22)':'rgba(245,200,0,.12)';});
+
+  // Count up
+  function cu(el,t,s){let v=0;const d=1600,step=t/d*16;const tm=setInterval(()=>{v=Math.m
